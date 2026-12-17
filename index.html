@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Databricks Learning Roadmap & Tracker</title>
+<meta name="claude:search" content="A 12-week Databricks learning roadmap with nine phases, from workspace basics and Delta Lake to pipelines, streaming, governance and a capstone. Tick off topics and hands-on tasks, see progress bars, and keep notes per phase. Similar to a study planner or course checklist.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--text:#1f2328;--muted:#6b7280;--line:#e5e2d9;--accent:#e8472b;--accent2:#1b7f79;--bar:#ece9e0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#16181c;--card:#1e2126;--text:#e8e9eb;--muted:#9aa1ab;--line:#2d3138;--accent:#ff6b4f;--accent2:#4fc3bb;--bar:#2a2e35}}
+:root[data-theme="dark"]{--bg:#16181c;--card:#1e2126;--text:#e8e9eb;--muted:#9aa1ab;--line:#2d3138;--accent:#ff6b4f;--accent2:#4fc3bb;--bar:#2a2e35}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}
+.bar{height:10px;background:var(--bar);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.stats{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:.9rem;color:var(--muted)}
+.stats b{color:var(--text)}
+.tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.phase.done .num{background:var(--accent2)}
+.ph .t{flex:1;min-width:0}
+.ph .t strong{display:block}
+.ph .t span{font-size:.82rem;color:var(--muted)}
+.pct{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.body{display:none;padding:0 16px 16px;border-top:1px solid var(--line)}
+.phase.open .body{display:block}
+.goal{margin:12px 0 8px;font-size:.92rem;color:var(--muted)}
+.sec{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:12px 0 4px;font-weight:700}
+label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+input[type=checkbox]{margin-top:5px;accent-color:var(--accent2);width:16px;height:16px;flex:none}
+label.on span{text-decoration:line-through;color:var(--muted)}
+code{background:var(--bar);padding:1px 5px;border-radius:4px;font-size:.85em}
+textarea{width:100%;min-height:64px;margin-top:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:.9rem;padding:8px;resize:vertical}
+.tip{font-size:.85rem;color:var(--muted);margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Databricks Roadmap & Tracker</h1>
+  <p class="sub">12 weeks · Free Edition friendly · built for people who already know SQL and PySpark</p>
+  <div class="hero">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="stats"><span><b id="done">0</b> of <b id="total">0</b> items done</span><span><b id="pct">0%</b> complete</span><span id="week">Week 1</span></div>
+    <div class="tools"><button id="expand">Expand all</button><button id="collapse">Collapse all</button><button id="reset">Reset progress</button></div>
+  </div>
+  <div id="list"></div>
+  <p class="tip">Progress and notes are saved in this browser only. Tip: finish each phase’s hands-on tasks in a notebook before ticking them, because doing is what makes it stick.</p>
+</div>
+<script>
+var P=[
+{t:"Orientation",w:"Week 1",g:"Get comfortable in the workspace and Unity Catalog.",
+ learn:["Tour the workspace: notebooks, compute (serverless), Catalog Explorer, SQL editor","Unity Catalog namespace: <code>catalog.schema.table</code>","Managed vs external tables, and Volumes for files","Mix <code>%sql</code> and <code>%python</code> in one notebook","<code>dbutils.fs</code> and <code>display()</code> basics"],
+ do:["Create your own schema and upload a CSV to a Volume","Read the same CSV with SQL and PySpark and save it as a table"]},
+{t:"Delta Lake",w:"Weeks 2–3",g:"Understand the storage layer everything else sits on.",
+ learn:["What the Delta transaction log (<code>_delta_log</code>) does","<code>UPDATE</code>, <code>DELETE</code> and <code>MERGE INTO</code> (upserts)","Time travel: <code>DESCRIBE HISTORY</code>, <code>VERSION AS OF</code>, <code>RESTORE</code>","Schema enforcement vs schema evolution","<code>OPTIMIZE</code>, <code>VACUUM</code>, liquid clustering","Constraints, generated columns, <code>DESCRIBE DETAIL</code>"],
+ do:["Build a table, break it with a bad update, then <code>RESTORE</code> it","Write a <code>MERGE</code> that handles insert, update and delete in one statement","Inspect the log files of a table and explain one commit"]},
+{t:"Ingestion & Medallion",w:"Weeks 4–5",g:"Build a real Bronze → Silver → Gold flow.",
+ learn:["Medallion architecture and why layers exist","Auto Loader (<code>cloudFiles</code>) and schema inference/evolution","<code>COPY INTO</code> vs Auto Loader","Cleaning, deduplication, and handling bad records","SCD Type 1 vs Type 2 basics","Modelling Gold tables for analytics"],
+ do:["Ingest a public dataset (NYC taxi or the <code>samples</code> catalog) into Bronze","Clean it into Silver with typed columns and dedup","Create two Gold aggregate tables"]},
+{t:"Lakeflow Declarative Pipelines",w:"Week 6",g:"Declarative ETL with built-in quality checks.",
+ learn:["Streaming tables vs materialized views","Expectations (warn, drop, fail)","Pipeline settings, triggered vs continuous","Change data capture with AUTO CDC","Reading the pipeline graph and event log"],
+ do:["Rebuild your medallion project as a pipeline","Add at least three data quality expectations and trigger a failure on purpose"]},
+{t:"Structured Streaming",w:"Week 7",g:"Process data incrementally and reason about state.",
+ learn:["Micro-batch model, triggers (<code>availableNow</code>, processingTime)","Checkpoints and exactly-once semantics","Watermarks and windowed aggregations","Stream-static and stream-stream joins","<code>foreachBatch</code> for custom sinks and merges"],
+ do:["Stream files from a Volume into a Delta table with Auto Loader","Write a windowed aggregation with a watermark"]},
+{t:"Orchestration & DevOps",w:"Week 8",g:"Run things on a schedule like a production team.",
+ learn:["Jobs with multiple dependent tasks","Parameters, widgets, task values","Retries, alerts, and repair runs","Git folders and branching workflow","Databricks Asset Bundles (<code>databricks.yml</code>)","Secrets and environment separation (dev/prod)"],
+ do:["Create a 3-task job (ingest → transform → publish) with a parameter","Push your notebooks to GitHub through a Git folder","Deploy one job with an Asset Bundle"]},
+{t:"Performance & Governance",w:"Week 9",g:"Make it fast, and make it safe.",
+ learn:["Reading the Spark UI: stages, shuffles, skew","Adaptive Query Execution, broadcast joins, partition sizing","Small-file problem and file compaction","Unity Catalog privileges: <code>GRANT</code>, ownership, groups","Lineage, row filters, column masks","System tables for usage and audit"],
+ do:["Take one slow query, find the bottleneck, and fix it","Apply a column mask to a sensitive field","Trace lineage for a Gold table back to its source"]},
+{t:"Analytics & AI",w:"Week 10",g:"Serve results and touch the ML side.",
+ learn:["Databricks SQL editor, queries, and alerts","AI/BI dashboards and parameters","Genie spaces for natural-language questions","MLflow tracking: runs, params, metrics, models","AI functions in SQL (<code>ai_query</code> and friends)"],
+ do:["Build a dashboard on your Gold tables with a filter","Track one scikit-learn model with MLflow"]},
+{t:"Capstone & Certification",w:"Weeks 11–12",g:"Prove it with a project and (optionally) a certificate.",
+ learn:["Review weak spots from earlier notes","Databricks Certified Data Engineer Associate exam guide","Databricks Academy free self-paced courses","Practice questions and timed mock exam"],
+ do:["Ship an end-to-end project: ingest, pipeline, job, dashboard","Write a README with an architecture diagram and publish to GitHub","Take a mock exam and review every wrong answer","Book the certification exam (optional)"]}
+];
+var KEY="dbx_tracker_v1",S={c:{},n:{},o:{}};
+try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+S.c=S.c||{};S.n=S.n||{};S.o=S.o||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var list=document.getElementById("list");
+function build(){
+ list.innerHTML="";
+ P.forEach(function(p,i){
+  var items=p.learn.map(function(x,j){return{id:i+"l"+j,x:x}}),tasks=p.do.map(function(x,j){return{id:i+"d"+j,x:x}});
+  var d=document.createElement("div");d.className="phase";d.id="ph"+i;
+  function row(o){return '<label data-id="'+o.id+'"><input type="checkbox" data-id="'+o.id+'"><span>'+o.x+'</span></label>'}
+  d.innerHTML='<div class="ph"><div class="num">'+(i+1)+'</div><div class="t"><strong>'+p.t+'</strong><span>'+p.w+'</span></div><div class="pct"></div></div>'+
+  '<div class="body"><p class="goal">'+p.g+'</p><div class="sec">Learn</div>'+items.map(row).join("")+
+  '<div class="sec">Hands-on</div>'+tasks.map(row).join("")+
+  '<div class="sec">My notes</div><textarea data-n="'+i+'" placeholder="What clicked? What confused you?"></textarea></div>';
+  list.appendChild(d);
+  d.querySelector(".ph").onclick=function(){d.classList.toggle("open");S.o[i]=d.classList.contains("open");save()};
+  if(S.o[i])d.classList.add("open");
+  d.querySelector("textarea").value=S.n[i]||"";
+ });
+ list.querySelectorAll("input[type=checkbox]").forEach(function(c){
+  c.checked=!!S.c[c.dataset.id];
+  c.onchange=function(){S.c[c.dataset.id]=c.checked;save();update()};
+ });
+ list.querySelectorAll("textarea").forEach(function(t){t.oninput=function(){S.n[t.dataset.n]=t.value;save()}});
+}
+function update(){
+ var tot=0,done=0,firstOpen=-1;
+ P.forEach(function(p,i){
+  var n=p.learn.length+p.do.length,k=0;
+  for(var j=0;j<p.learn.length;j++)if(S.c[i+"l"+j])k++;
+  for(var j=0;j<p.do.length;j++)if(S.c[i+"d"+j])k++;
+  tot+=n;done+=k;
+  var el=document.getElementById("ph"+i);
+  el.classList.toggle("done",k===n);
+  el.querySelector(".pct").textContent=k+"/"+n;
+  el.querySelectorAll("label").forEach(function(l){l.classList.toggle("on",!!S.c[l.dataset.id])});
+  if(firstOpen<0&&k<n)firstOpen=i;
+ });
+ var pc=tot?Math.round(done/tot*100):0;
+ document.getElementById("bar").style.width=pc+"%";
+ document.getElementById("done").textContent=done;
+ document.getElementById("total").textContent=tot;
+ document.getElementById("pct").textContent=pc+"%";
+ document.getElementById("week").textContent=firstOpen<0?"All phases complete 🎉":"Now: "+P[firstOpen].t;
+}
+document.getElementById("expand").onclick=function(){document.querySelectorAll(".phase").forEach(function(e,i){e.classList.add("open");S.o[i]=true});save()};
+document.getElementById("collapse").onclick=function(){document.querySelectorAll(".phase").forEach(function(e,i){e.classList.remove("open");S.o[i]=false});save()};
+document.getElementById("reset").onclick=function(){
+ var b=this;
+ if(b.dataset.arm){S={c:{},n:{},o:{}};save();b.textContent="Reset progress";delete b.dataset.arm;build();update()}
+ else{b.dataset.arm=1;b.textContent="Click again to confirm";setTimeout(function(){delete b.dataset.arm;b.textContent="Reset progress"},3000)}
+};
+build();update();
+</script>
+</body>
+</html>
